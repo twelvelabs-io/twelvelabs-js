@@ -27,6 +27,7 @@ export class TwelveLabs {
     public readonly analyze: TwelvelabsApiClient["analyze"];
     public readonly analyzeStream: TwelvelabsApiClient["analyzeStream"];
     public readonly analyzeAsync: TwelvelabsApiClient["analyzeAsync"];
+    public readonly decisions: TwelvelabsApiClient["decisions"];
 
     constructor({ apiKey = process.env.TWELVE_LABS_API_KEY }: { apiKey?: string }) {
         if (!apiKey) {
@@ -45,6 +46,7 @@ export class TwelveLabs {
         this.analyze = this.client.analyze.bind(this.client);
         this.analyzeStream = this.client.analyzeStream.bind(this.client);
         this.analyzeAsync = this.client.analyzeAsync;
+        this.decisions = this.client.decisions;
         
         this.assets = this.client.assets;
         this.entityCollections = this.client.entityCollections;
