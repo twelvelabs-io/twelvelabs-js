@@ -9,6 +9,8 @@
 import { TasksWrapper } from "../src/wrapper/resources/TasksWrapper";
 import { EmbedTasksWrapper } from "../src/wrapper/resources/EmbedTasksWrapper";
 import * as TwelvelabsApi from "../src/api";
+import { TwelvelabsApiClient } from "../src/Client";
+import { TwelveLabs } from "../src/wrapper/TwelveLabs";
 
 const makeIndexingTask = (
     status: string,
@@ -191,5 +193,18 @@ describe("EmbedTasksWrapper.waitForDone", () => {
 
         expect(callback).toHaveBeenCalledTimes(1);
         expect(order).toEqual(["callback", "after-await"]);
+    });
+});
+
+describe("TwelveLabs", () => {
+    // The wrapper lists the generated resources one by one, so a resource that an
+    // SDK regeneration adds stays undefined on it until it is listed in the wrapper.
+    it("exposes every resource and method of the generated client", () => {
+        const client = new TwelveLabs({ apiKey: "test" }) as unknown as Record<string, unknown>;
+        const generated = Object.getOwnPropertyNames(TwelvelabsApiClient.prototype).filter(
+            (name) => name !== "constructor" && !name.startsWith("_"),
+        );
+        expect(generated.length).toBeGreaterThan(0);
+        expect(generated.filter((name) => client[name] === undefined)).toEqual([]);
     });
 });
